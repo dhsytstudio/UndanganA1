@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Wedding of Ezra & Amira</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Amiri&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --base:#5A273B;
+  --accent:#CDC3C2;
+  --page3:#7E5E63;
+  --page4:#5A273B;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{ font-family:'Cormorant Garamond', serif; background:var(--base); }
+
+html, body{
+  margin:0;
+  padding:0;
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden !important;
+}
+
+/* ======= HALAMAN 1 ======= */
+.page1{ position:relative; height:100vh; background:var(--base); overflow:hidden; }
+.hero-photo{ position:relative; height:70vh; overflow:hidden; }
+.hero-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+.hero-photo::after{ content:""; position:absolute; left:0; bottom:0; width:100%; height:55%; background:linear-gradient(to bottom, rgba(90,39,59,0) 0%, rgba(90,39,59,0.45) 50%, rgba(90,39,59,0.85) 75%, rgba(90,39,59,1) 100%); }
+.hero-text{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; padding-top:60px; color:#fff; }
+.subtitle{ font-family:'Playfair Display', serif; letter-spacing:3px; font-size:13px; text-transform:uppercase; }
+.title{ font-family:'Great Vibes', cursive; font-size:56px; margin-top:16px; }
+.gradient-bottom{ height:30vh; display:flex; justify-content:center; align-items:flex-start; background:var(--base); }
+.open-btn{ margin-top:6px; padding:11px 34px; border:1.2px solid rgba(255,255,255,.85); background:rgba(255,255,255,.08); backdrop-filter: blur(8px); color:#fff; font-family:'Playfair Display', serif; letter-spacing:1.2px; font-size:13px; border-radius:30px; cursor:pointer; }
+
+/* ======= HALAMAN 1 LOCK ======= */
+.page1.locked {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  overflow: hidden;
+}
+body.locked {
+  overflow: hidden;
+  height: 100vh; /* pastikan scroll tidak bisa */
+}
+
+/* ======= HALAMAN 2 ======= */
+.page2{ display:none; min-height:100vh; background:var(--base); }
+.section-photo{ position:relative; height:50vh; overflow:hidden; }
+.section-photo img, .section-photo video{ width:100%; height:100%; object-fit:cover; }
+.section-photo::after{ content:""; position:absolute; bottom:0; left:0; width:100%; height:55%; background:linear-gradient(to bottom, rgba(90,39,59,0) 0%, rgba(90,39,59,0.5) 50%, rgba(90,39,59,1) 100%); }
+.page2-text{ min-height:50vh; display:flex; flex-direction:column; align-items:center; padding-top:48px; }
+.initials{ display:flex; color:var(--accent); font-family:'Great Vibes', cursive; }
+.initials .e{ font-size:52px; margin-right:6px; }
+.initials .amp{ font-size:36px; margin-top:28px; }
+.initials .a{ font-size:52px; margin-left:9px; margin-top:34px; }
+.countdown{ margin-top:32px; display:flex; gap:14px; padding:14px 28px; border:1.5px solid var(--accent); background:rgba(205,195,194,.06); backdrop-filter: blur(12px); border-radius:22px; }
+.time-box{ min-width:56px; text-align:center; color:var(--accent); }
+.time-box .num{ font-family:'Playfair Display', serif; font-size:20px; }
+.time-box .label{ font-size:11px; letter-spacing:1px; }
+.swipe-indicator{ margin-top:42px; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; }
+.line{ width:22px; height:2px; background:var(--accent); opacity:.3; animation:swipe 1.6s infinite; }
+.line:nth-child(2){ animation-delay:.2s; }
+.line:nth-child(3){ animation-delay:.4s; }
+@keyframes swipe{ 0%{opacity:.2;transform:translateY(8px);} 50%{opacity:1;} 100%{opacity:.2;transform:translateY(-8px);} }
+
+/* ================= HALAMAN 3 ================= */
+.page3{
+  display:none;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  color:#fff;
+  text-align:center;
+  overflow:hidden;
+}
+
+.page3-top{
+  height:50vh;
+  background-color: var(--page3);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.page3-bottom{
+  position: relative;
+  height:50vh;
+  background-image: 
+    linear-gradient(to top, #5A273B 0%, rgba(90,39,59,0) 30%), /* gradasi bawah ke atas */
+    linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),           /* foto gelap */
+    url('foto3.jpg');                                           /* foto background */
+  background-size: contain;
+  background-position: center bottom;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+}
+/* Teks Halaman 3 Animasi */
+.animate-show {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 8s ease;
+}
+
+.animate-show.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.salam-arab {
+  font-family: 'Amiri', serif;
+  font-size: 20px; /* ubah ukuran di sini */
+  margin-bottom: 14px;
+  opacity: 0;
+  animation: fadeInDown 10s forwards 1s;
+}.bismillah-arab {
+  font-family: 'Amiri', serif;
+  font-size: 20px;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 12px;
+  opacity: 0;
+  animation: fadeInRight 1.5s ease forwards 0.5s;
+}
+
+/* ================= HALAMAN 4 ================= */
+.page4{
+  display:none;
+  min-height:100vh;
+  background:var(--page4);
+  color:#fff;
+  padding:20px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+  overflow-x:hidden; /* ⬅️ anti geser */
+}
+
+/* CONTAINER UTAMA */
+.page4-content{
+  width:100%;
+  display:flex;
+  justify-content:center;
+}
+
+/* WRAPPER MEMPELAI */
+.bride-groom-container{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:50px;
+  width:100%;
+}
+
+/* BOX PER ORANG */
+.profile-box{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+
+/* WRAPPER LABEL + FOTO (KUNCI LAYOUT) */
+.profile-wrapper{
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  gap:10px;
+
+  width:100%;
+  max-width:340px;  /* ⬅️ biar gak melebar */
+  margin:0 auto;
+}
+
+/* LABEL SAMPING */
+.side-label{
+  width:36px;
+  flex-shrink:0;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+
+  font-family:'Playfair Display', serif;
+  font-size:14px;
+  letter-spacing:1px;
+
+  background: rgba(255,255,255,0.15);
+  color:#fff;
+  border-radius:10px;
+}
+
+/* FOTO */
+.profile-photo-special{
+  width:260px;      /* ⬅️ FIX (tidak pakai vw lagi) */
+  height:360px;
+
+  background-size:cover;
+  background-position:center;
+
+  border-radius:25px 120px 25px 0;
+  position:relative;
+
+  box-shadow:0 12px 40px rgba(0,0,0,0.35);
+
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+
+/* INFO DALAM FOTO (GRADIENT ELEGAN) */
+.info-box{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+
+  padding:18px 16px;
+
+  background:linear-gradient(
+    to top,
+    rgba(0,0,0,0.65),
+    rgba(0,0,0,0.25),
+    transparent
+  );
+
+  backdrop-filter: blur(6px);
+
+  text-align:center;
+  color:#fff;
+  font-family:'Cormorant Garamond', serif;
+}
+
+/* NAMA */
+.profile-name{
+  font-family:'Playfair Display', serif;
+  font-size:20px;
+  letter-spacing:1px;
+  margin-bottom:4px;
+}
+
+/* ORANG TUA */
+.profile-parents{
+  font-size:13px;
+  opacity:0.85;
+}
+
+/* INSTAGRAM */
+.profile-ig{
+  margin-top:8px;
+}
+
+.profile-ig a{
+  display:inline-block;
+  padding:6px 14px;
+
+  font-size:12px;
+  letter-spacing:1px;
+  text-decoration:none;
+
+  color:#5A273B;
+  border:1px solid rgba(255,255,255,0.5);
+  border-radius:20px;
+
+  background:rgba(255,255,255,0.75);
+  backdrop-filter: blur(6px);
+
+  transition: all 0.3s ease;
+}
+
+.profile-ig a:hover{
+  background:#5A273B;
+  color:#fff;
+  border-color:#5A273B;
+}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+  .profile-photo-special{
+    width:240px;
+    height:320px;
+  }
+
+  .profile-wrapper{
+    max-width:300px;
+  }
+}
+/* ================= ANIMATIONS ================= */
+@keyframes fadeInDown{0%{ opacity:0; transform:translateY(-40px); }100%{ opacity:1; transform:translateY(0); }}
+@keyframes fadeInUp{0%{ opacity:0; transform:translateY(40px); }100%{ opacity:1; transform:translateY(0); }}
+@keyframes fadeInLeft{0%{ opacity:0; transform:translateX(-40px); }100%{ opacity:1; transform:translateX(0); }}
+@keyframes fadeInRight{0%{ opacity:0; transform:translateX(40px); }100%{ opacity:1; transform:translateX(0); }}
+
+/* responsive */
+@media(max-width:768px){
+  .profile-photo-special{ width:95vw; height:80vh; }
+  .info-box{ font-size:16px; padding:14px 16px; }
+  .info-box .profile-name{ font-size:32px; }
+}
+@media(max-width:480px){
+  .profile-photo-special{ width:95vw; height:70vh; }
+  .info-box{ font-size:14px; padding:12px 14px; }
+  .info-box .profile-name{ font-size:28px; }
+}
+/* ================= HALAMAN 5 ================= */
+.page5{
+  display:none;
+  min-height:100vh;
+  background:#CDC3C2;
+  color:#5A273B;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+}
+
+/* wrapper agar posisi gampang diatur */
+.page5-wrapper{
+  width:100%;
+  display:flex;
+  justify-content:center; /* kiri / tengah / kanan */
+  margin-top:40px;        /* ATUR POSISI KE BAWAH */
+}
+
+/* kotak doa */.doa-box{
+  width:100%;              /* ikuti lebar parent */
+  max-width:100%;          /* ❗ lepas batas 420px */
+  padding:10px 20px;
+  box-sizing:border-box;
+
+  background:rgba(255,255,255,0.65);
+  border-radius:16px;
+  text-align:center;
+  box-shadow:0 14px 40px rgba(0,0,0,0.15);
+  backdrop-filter: blur(8px);
+}
+
+
+/* teks arab */
+.doa-arab{
+  font-family:'Amiri', serif;
+  font-size:20px;        /* ATUR UKURAN ARAB */
+  line-height:2;
+  margin-bottom:18px;
+}
+
+/* terjemahan */
+.doa-arti{
+  font-family:'Cormorant Garamond', serif;
+  font-size:13px;        /* ATUR UKURAN TERJEMAHAN */
+  line-height:1.8;
+  font-style:italic;
+}
+
+/* judul surah */
+.doa-title{
+  font-family:'Playfair Display', serif;
+  font-size:14px;
+  letter-spacing:2px;
+  margin-bottom:16px;
+  text-transform:uppercase;
+}
+/* teks undangan di bawah kotak doa *//* ===== SAVE THE DATE ===== */
+.page5-save-date{
+  margin-top:228px; /* POSISI SAMA seperti sebelumnya */
+  font-family:'Playfair Display', serif; /* SAMA DENGAN The Bride/Groom */
+  font-size:30px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#CDC3C2;
+  opacity:0;
+  animation: fadeInUp 2s forwards 2s;
+}
+
+.page5-invite-text{
+  font-style: italic;
+}
+.page5-invite-text{
+  opacity:0;
+  animation: fadeInUp 2s forwards 4s;
+}
+.page5-wrapper{
+  width:100%;
+  display:flex;
+  flex-direction:column;   /* PENTING: susun ke bawah */
+  align-items:center;
+  margin-top:40px;
+}
+
+/* teks di luar kotak */
+.page5-invite-text{
+  margin-top:228px;         /* JARAK DARI KOTAK DOA */
+  max-width:620px;
+  text-align:center;
+  font-family:'Cormorant Garamond', serif;
+  font-size:15px;
+  line-height:1.9;
+  color:#CDC3C2;
+}
+/* ===== HALAMAN 5 OVAL GRADIENT ===== */
+.page5{
+  position: relative;
+  overflow: hidden;
+  background: #CDC3C2;
+}
+/* OVAL BAWAH */
+.page5::after{
+  content:"";
+  position:absolute;
+  bottom:-50px;
+  left:-10%;
+  width:120%;
+  height:240px;
+  background:linear-gradient(
+    to top,
+    #5A273B 100%,
+    #7E5E63 50%,
+    #CDC3C2 0%
+  );
+  border-radius:50% 50% 0 0;
+  z-index:0;
+}
+
+/* pastikan isi di atas background */
+.page5 > *{
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= HALAMAN 6 ================= */
+.page6{
+  display:none;
+  min-height:100vh;
+  background:#7E5E63;
+  padding:40px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.page6-wrapper{
+  width:100%;
+  max-width:420px;
+  display:flex;
+  flex-direction:column;
+  gap:32px;
+}
+
+/* kotak acara */
+.event-box{
+  position: relative;
+  background: rgba(255,255,255,0.12);
+  border-radius: 26px;
+  padding: 34px 28px;
+  text-align: center;
+
+  backdrop-filter: blur(16px);
+  box-shadow: 
+    0 20px 60px rgba(0,0,0,0.35),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+
+  overflow: hidden;
+}
+
+/* efek glow mewah */
+.event-box::before{
+  content:"";
+  position:absolute;
+  top:-40%;
+  left:-20%;
+  width:140%;
+  height:140%;
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,0.15),
+    transparent 60%
+  );
+  pointer-events:none;
+}
+
+
+/* judul kotak */
+.event-title{
+  font-family:'Playfair Display', serif;
+  font-size:24px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:26px;
+  color:#fff;
+}
+
+/* detail isi */
+.event-detail{
+  margin-bottom:18px;
+}
+
+.event-label{
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.6);
+}
+
+.event-value{
+  font-size:17px;
+  font-family:'Cormorant Garamond', serif;
+  color:#fff;
+  margin-top:4px;
+}
+.event-divider{
+  width:60px;
+  height:1px;
+  margin:18px auto;
+  background:linear-gradient(
+    to right,
+    transparent,
+    rgba(255,255,255,0.6),
+    transparent
+  );
+}
+/* ================= HALAMAN 7 ================= */
+.page7::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100vw;
+  height:100%;
+  background:#C45;
+  z-index:-1;
+} 
+  .page7{
+  position:relative;
+  min-height:100vh;
+  background:#CDC3C2;
+
+  /* trik full bleed */
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+
+  overflow:hidden;
+}
+  .page7-wrapper{
+  max-width:320px;
+  margin:0 auto;
+  padding:16px;
+}
+
+
+/* kotak lokasi */
+.location-box{
+  background:rgba(255,255,255,0.9);
+  border-radius:20px;
+  padding:16px 18px 20px; /* LEBIH RINGKAS */
+  text-align:center;
+  box-shadow:0 16px 40px rgba(0,0,0,0.28);
+}
+/* WRAPPER MEMUTUS EFEK BLUR */
+.location-box-wrap{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  margin-bottom:28px;
+}
+
+/* BOX TETAP SAMA */
+.location-box{
+  width:100%;
+background: rgba(0,0,0,0.25);
+  border-radius:18px;
+  padding:20px 16px;
+  backdrop-filter:blur(6px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* judul */
+.location-title{
+  font-family:'Playfair Display', serif;
+  font-size:18px;
+  letter-spacing:1,6px;
+  text-transform:uppercase;
+  margin-bottom:10px;
+  color:#3a2a2a;
+}
+
+/* nama tempat */
+.location-name{
+  font-family:'Cormorant Garamond', serif;
+  font-size:14px;
+  line-height:1.6;
+  color:#3a2a2a;
+  margin-bottom:12px;
+}
+
+/* maps */
+.maps-wrapper{
+  width:100%;
+  height:140px;
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.25);
+}
+.maps-wrapper iframe{
+  display:block;
+  width:100%;
+  max-width:100%;
+}
+
+.maps-wrapper iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+/* tombol */
+.maps-button-premium{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+
+  padding:12px 22px;
+  border-radius:40px;
+
+  background:linear-gradient(
+    135deg,
+    rgba(255,255,255,0.95),
+    rgba(255,255,255,0.75)
+  );
+
+  color:#7E5E63;
+  font-size:12px;
+  letter-spacing:0.6px;
+  text-decoration:none;
+  font-weight:500;
+
+  box-shadow:
+    0 8px 24px rgba(0,0,0,0.18),
+    inset 0 1px 2px rgba(255,255,255,0.9);
+
+  transition:all 0.35s ease;
+}
+
+.maps-button-premium:hover{
+  transform:translateY(-2px);
+  box-shadow:
+    0 12px 30px rgba(0,0,0,0.22),
+    inset 0 1px 2px rgba(255,255,255,1);
+}
+
+/* ikon */
+.map-icon{
+  font-size:14px;
+  line-height:1;
+}
+
+/* teks */
+.map-text{
+  font-family:'Playfair Display', serif;
+}
+.maps-btn:hover{
+  background:#7E5E63;
+  color:#fff;
+}
+.maps-btn{
+  display:inline-block;
+  text-decoration:none;
+  text-align:center;
+}.lux-divider{
+  width:120px;
+  height:1px;
+  margin:26px auto;
+  background:#5A273B ;
+    transparent
+  );
+}
+
+/* QUOTE */
+.location-quote{
+  font-family:'Cormorant Garamond', serif;
+  font-size:17px;
+  line-height:1.9;
+  letter-spacing:0.6px;
+
+  color:#5A273B;
+  text-align:center;
+
+  max-width:300px;
+  margin:30px auto;
+
+  position:relative;
+
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp 1.5s ease forwards 0.6s;
+}
+
+/* AKSEN GLOW */
+.lux-accent{
+  width:64px;
+  height:64px;
+  margin:0 auto;
+  border-radius:50%;
+  background:radial-gradient(
+    circle,
+    rgba(255,255,255,0.35),
+    transparent 70%
+  );
+  opacity:0.6;
+}
+/* ===== WEDDING GALLERY PAGE 7 ===== */
+.gallery-section{
+  margin-top:40px;
+  opacity:0;
+  transform:translateY(40px);
+}
+
+.gallery-title{
+  font-family:'Playfair Display', serif;
+  font-size:20px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  text-align:center;
+  color:#5A273B;
+  margin-bottom:18px;
+}
+
+.gallery-horizontal{
+  display:flex;
+  gap:22px;
+  padding:0 30px 70px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+}
+
+.gallery-horizontal::-webkit-scrollbar{
+  display:none;
+}
+
+.gallery-item{
+  flex:0 0 260px;
+  height:340px;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 18px 36px rgba(0,0,0,.18);
+  scroll-snap-align:center;
+  opacity:0;
+  transform:scale(.9);
+  animation:galleryZoom 1s ease forwards;
+}
+
+.gallery-item:nth-child(1){animation-delay:.2s}
+.gallery-item:nth-child(2){animation-delay:.4s}
+.gallery-item:nth-child(3){animation-delay:.6s}
+.gallery-item:nth-child(4){animation-delay:.8s}
+
+.gallery-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.gallery-title{
+  margin:60px 0 24px;
+  text-align:center;
+  font-family:'Playfair Display', serif;
+  font-size:32px;
+  letter-spacing:2px;
+  color:#5A273B;
+  opacity:0;
+  transform:translateY(25px);
+  animation:fadeUp 1.2s ease forwards;
+}
+@keyframes fadeUp{
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes galleryZoom{
+  to{opacity:1; transform:scale(1);}
+}
+.gallery-thumbs-mini{
+  display:flex;
+  gap:14px;
+  padding:0 26px 70px;
+  overflow-x:auto;
+  justify-content:center;
+  opacity:0;
+  transform:translateY(25px);
+  animation:fadeUp 1.2s ease forwards;
+  animation-delay:.8s;
+}
+
+.gallery-thumbs-mini::-webkit-scrollbar{
+  display:none;
+}
+
+.gallery-thumbs-mini img{
+  width:72px;
+  height:72px;
+  object-fit:cover;
+  border-radius:12px;
+  opacity:.7;
+  box-shadow:0 8px 18px rgba(0,0,0,.18);
+  transition:.35s ease;
+}
+
+.gallery-thumbs-mini img:hover{
+  opacity:1;
+  transform:scale(1.08);
+}
+.gallery-thumbs-mini img.active{
+  opacity:1;
+  transform:scale(1.12);
+  outline:2px solid #5A273B;
+  outline-offset:2px;
+}
+.page8{
+  display:none;
+  min-height:100vh;
+  background: linear-gradient(160deg, #CDC3C2 0%, #7E5E63 100%);
+  padding:40px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  color:#5A273B;
+  font-family:'Cormorant Garamond', serif;
+}
+
+.page8-wrapper{
+  width:100%;
+  max-width:800px;
+  display:flex;
+  flex-direction:column;
+  gap:40px;
+  align-items:center;
+}
+
+.page8-title{
+  font-family:'Playfair Display', serif;
+  font-size:36px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  text-align:center;
+  margin-bottom:24px;
+  opacity:0;
+  transform:translateY(25px);
+  animation:fadeUp 1s ease forwards;
+}
+
+/* ================= GIFT CARD PREMIUM UPGRADED ================= */
+.gift-container{
+  display:flex;
+  gap:26px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* CARD UTAMA (ATM STYLE) */
+.gift-card{
+  position:relative;
+  width:280px;
+  border-radius:22px;
+  overflow:hidden;
+  cursor:pointer;
+
+  background:linear-gradient(135deg, #1a1a1a, #2c1f25, #5A273B);
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.12);
+
+  transform-style:preserve-3d;
+  transition:all 0.45s ease;
+}
+
+/* HOVER 3D PREMIUM */
+.gift-card:hover{
+  transform:translateY(-8px) rotateX(8deg) rotateY(-8deg) scale(1.02);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.55);
+}
+
+/* GLASS / LIGHT SWEEP */
+.gift-card::before{
+  content:"";
+  position:absolute;
+  top:-60%;
+  left:-40%;
+  width:180%;
+  height:180%;
+
+  background:linear-gradient(
+    120deg,
+    transparent 35%,
+    rgba(255,255,255,0.18),
+    transparent 65%
+  );
+
+  transform:rotate(25deg);
+  animation:shineMove 5s infinite linear;
+  pointer-events:none;
+}
+
+/* CHIP ATM */
+.gift-card::after{
+  content:"";
+  position:absolute;
+  top:18px;
+  left:18px;
+
+  width:44px;
+  height:34px;
+  border-radius:6px;
+
+  background:linear-gradient(145deg, #d4af37, #8c6b00);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.5),
+    inset 0 -2px 4px rgba(0,0,0,0.4);
+}
+
+/* HEADER (SIMPLE PREMIUM) */
+.gift-header{
+  padding:14px 18px;
+  text-align:right;
+
+  font-family:'Playfair Display', serif;
+  font-size:12px;
+  letter-spacing:2px;
+
+  color:rgba(255,255,255,0.85);
+}
+
+/* BODY */
+.gift-body{
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+
+  color:#fff;
+}
+
+/* TEXT ATM STYLE */
+.embossed-text{
+  font-family:'Courier New', monospace;
+  font-size:14px;
+  letter-spacing:1px;
+  text-align:center;
+
+  color:rgba(255,255,255,0.85);
+
+  text-shadow:
+    0 1px 1px rgba(0,0,0,0.6),
+    0 -1px 1px rgba(255,255,255,0.1);
+}
+
+/* BUTTON GLASS PREMIUM */
+.gift-body button{
+  padding:10px 20px;
+  border:none;
+  border-radius:12px;
+
+  background:rgba(255,255,255,0.12);
+  color:#fff;
+
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.2);
+
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+
+.gift-body button:hover{
+  background:rgba(255,255,255,0.22);
+  transform:scale(1.06);
+}
+
+/* TEXT DESC */
+.gift-text{
+  max-width:360px;
+  margin:0 auto 26px;
+
+  text-align:center;
+  font-family:'Cormorant Garamond', serif;
+  font-size:15px;
+  line-height:1.9;
+  letter-spacing:0.5px;
+
+  color:#5A273B;
+  opacity:0.9;
+}
+
+/* SHINE ANIMATION */
+@keyframes shineMove{
+  0%{ transform:translateX(-100%) rotate(25deg); }
+  100%{ transform:translateX(100%) rotate(25deg); }
+}
+.pageRSVP{
+  display:none;
+  min-height:100vh;
+
+  background: transparent; /* ⬅️ ini kunci */
+
+  display:flex;
+  justify-content:center;
+  padding:40px 20px;
+
+  font-family:'Cormorant Garamond', serif;
+  color:#5A273B;
+}
+
+.rsvp-wrapper{
+  width:100%;
+  max-width:1100px; /* ⬅️ diperbesar dari sebelumnya */
+  display:flex;
+  flex-direction:column;
+  gap:50px;
+  align-items:center;
+}
+
+.rsvp-title{
+  font-family:'Playfair Display', serif;
+  font-size:36px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  text-align:center;
+  margin-bottom:24px;
+  opacity:0;
+  transform:translateY(25px);
+  animation:fadeUp 1s ease forwards;
+}
+.rsvp-text{
+  max-width:360px;
+  margin:0 auto 20px;
+
+  text-align:center;
+  font-family:'Cormorant Garamond', serif;
+  font-size:15px;
+  line-height:1.9;
+  letter-spacing:0.5px;
+
+  color:#5A273B;
+  opacity:0.9;
+}
+
+/* FORM RSVP */
+.rsvp-form-container{
+  width:100%;
+  max-width:600px;
+  margin:0 auto;
+
+  background:#ffffff;
+  border-radius:20px;
+
+  padding:30px 24px;
+
+  box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+#rsvpPremiumForm{
+  display:flex;
+  flex-direction:column; /* ⬅️ ini yang bikin 1 kolom */
+  gap:18px;
+}
+
+.rsvp-form-container input,
+.rsvp-form-container select,
+.rsvp-form-container textarea{
+  width:100%;
+  display:block;
+
+  padding:14px 16px;
+
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,0.15);
+
+  background:#fafafa;
+}
+.rsvp-form-container input:focus,
+.rsvp-form-container select:focus,
+.rsvp-form-container textarea:focus{
+  outline:none;
+  border-color:#7E5E63;
+  box-shadow:0 0 12px rgba(126,94,99,0.4);
+  transform:scale(1.01);
+}
+
+.rsvp-form-container button{
+  width:100%;
+  margin-top:10px;
+
+  padding:14px;
+
+  border:none;
+  border-radius:12px;
+
+  background:#5A273B;
+  color:#fff;
+}
+/* GUEST LIST */
+.guest-list-container{
+  width:100%;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 10px 36px rgba(0,0,0,0.22);
+}
+
+.guest-list-title{
+  font-family:'Playfair Display', serif;
+  font-size:24px;
+  margin-bottom:12px;
+  text-align:center;
+}
+
+#guestList{
+  list-style:none;
+  max-height:300px;
+  overflow-y:auto;
+  padding:0 10px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+#guestList li{
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(8px);
+  border-radius:12px;
+  padding:12px 16px;
+  box-shadow:0 8px 18px rgba(0,0,0,0.18);
+  font-size:14px;
+  line-height:1.5;
+  transition: transform 0.3s ease;
+}
+
+#guestList li:hover{
+  transform: scale(1.02);
+}
+.page9{
+  position: relative;
+  min-height: 10vh;   /* 10% tinggi layar */
+  width: 100vw;       /* full horizontal */
+  background: #333333; /* warna solid, bisa diganti */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page9-footer{
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 8px 0;
+  box-sizing: border-box;
+}
+
+.page9-footer img{
+  width: 40px;
+  height: auto;
+  margin: 6px 0;
+}
+
+.page9-footer .brand-text{
+  font-family:'Playfair Display', serif;
+  font-size: 12px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.page9-footer .contact{
+  font-family:'Cormorant Garamond', serif;
+  font-size: 12px;
+  color: #fff;
+}
+
+.page9-footer .doa-text{
+  font-family:'Cormorant Garamond', serif;
+  font-size: 14px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.fade-in-name{
+  opacity:0;
+  transform:translateY(10px);
+  animation:fadeInName 1s ease forwards;
+}
+
+@keyframes fadeInName{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+.swipe-indicator{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  margin-top:30px;
+}
+.profile-box{
+  display:flex;
+  flex-direction:column;   /* ⬅️ ini kunci */
+  align-items:center;
+  gap:14px;
+}
+.profile-wrapper{
+  display:flex;
+  flex-direction:row;   /* ⬅️ WAJIB */
+  align-items:stretch;  /* ⬅️ biar tinggi ikut foto */
+  justify-content:center;
+  gap:10px;
+}
+.side-label{
+  width:40px;              /* ⬅️ ini bikin dia stay di kiri */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+
+  font-family:'Playfair Display', serif;
+  font-size:16px;
+
+  border-radius:10px;
+  background: rgba(255,255,255,0.15);
+  color:#fff;
+}
+.gallery-horizontal{
+  display:flex;
+  gap:22px;
+  padding:0 30px 70px;
+
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.gallery-item{
+  flex:0 0 260px;
+  height:340px;
+
+  scroll-snap-align:center;
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.gallery-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.gallery-thumbs-mini img.active{
+  opacity:1;
+  transform:scale(1.1);
+  outline:2px solid #5A273B;
+}
+.gallery-horizontal{
+  overflow-x:auto;
+  overflow-y:hidden; /* ⬅️ penting banget */
+}
+/* ================= TIMELINE PREMIUM ================= */
+.timeline-section {
+  padding: 80px 20px;
+  background: linear-gradient(180deg, #5A273B, #7E5E63);
+  color: #fff;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  margin-bottom: 50px;
+}
+
+.timeline-zigzag {
+  position: relative;
+  max-width: 800px;
+  margin: auto;
+}
+
+/* garis tengah */
+.timeline-zigzag::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: rgba(255,255,255,0.3);
+  transform: translateX(-50%);
+}
+
+/* item */
+.timeline-item {
+  width: 50%;
+  padding: 20px;
+  position: relative;
+}
+
+.timeline-item.left {
+  left: 0;
+  text-align: right;
+}
+
+.timeline-item.right {
+  left: 50%;
+  text-align: left;
+}
+
+/* titik bulat */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  width: 14px;
+  height: 14px;
+  background: #CDC3C2;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.timeline-item.left::before {
+  right: -7px;
+}
+
+.timeline-item.right::before {
+  left: -7px;
+}
+
+/* box */
+.timeline-item .content {
+  background: rgba(255,255,255,0.08);
+  padding: 20px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.timeline-item .content:hover {
+  transform: translateY(-5px);
+}
+
+/* text */
+.timeline-item .time {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.timeline-item h3 {
+  margin: 5px 0;
+  font-size: 18px;
+}
+
+.timeline-item p {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+  .timeline-zigzag::before {
+    left: 10px;
+  }
+
+  .timeline-item {
+    width: 100%;
+    padding-left: 30px;
+    text-align: left !important;
+  }
+
+  .timeline-item.left,
+  .timeline-item.right {
+    left: 0;
+  }
+
+  .timeline-item::before {
+    left: 0;
+  }
+}
+/* ================= FLOATING NAV PREMIUM ================= */
+.floating-nav {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+
+  width: 340px;
+  padding: 10px 18px;
+
+  border-radius: 999px;
+
+  /* ✨ premium glass effect */
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(90, 39, 59, 0.15);
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  z-index: 9999;
+
+  /* hidden default */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: all 0.35s ease;
+  animation: navFloatIn 0.5s ease;
+}
+
+/* show state */
+.floating-nav.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* entry animation */
+@keyframes navFloatIn {
+  from {
+    transform: translateX(-50%) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* link style */
+.floating-nav a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px;
+  border-radius: 12px;
+
+  transition: all 0.25s ease;
+}
+
+/* icon hitam */
+.floating-nav svg {
+  width: 20px;
+  height: 20px;
+  fill: #000;
+  transition: 0.25s;
+}
+
+/* hover premium */
+.floating-nav a:hover {
+  background: rgba(90, 39, 59, 0.08);
+  transform: translateY(-2px);
+}
+
+/* active state */
+.floating-nav a.active {
+  background: rgba(90, 39, 59, 0.12);
+}
+
+.floating-nav a.active svg {
+  fill: #000;
+}
+
+/* mobile */
+@media (max-width: 480px) {
+  .floating-nav {
+    width: 280px;
+    padding: 8px 14px;
+  }
+
+  .floating-nav svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+</style>
+</head>
+<body>
+  
+<!-- HALAMAN 1 -->
+<section class="page1 locked" id="page1">
+  <div class="hero-photo">
+    <img src="foto1.jpg" alt="Foto Sampul" />
+    <div class="hero-text">
+      <div class="subtitle">The Wedding Of</div>
+      <div class="title">Ezra & Amira</div>
+    </div>
+  </div>
+  <div class="gradient-bottom">
+    <button id="openBtn" class="open-btn">Buka Undangan</button>
+  </div>
+  
+</section>
+<audio id="bgMusic" loop>
+  <source src="musik.mp3" type="audio/mpeg">
+  Browser Anda tidak mendukung audio.
+</audio>
+<!-- HALAMAN 2 -->
+<section class="page2" id="page2">
+  <div class="section-photo"><img src="foto1.jpg" alt="Foto Halaman 2" /></div>
+  <div class="page2-text">
+    <div class="initials"><span class="e">E</span><span class="amp">&</span><span class="a">A</span></div>
+    <div class="countdown">
+      <div class="time-box"><div class="num" id="days">00</div><div class="label">DAYS</div></div>
+      <div class="time-box"><div class="num" id="hours">00</div><div class="label">HOURS</div></div>
+      <div class="time-box"><div class="num" id="minutes">00</div><div class="label">MIN</div></div>
+      <div class="time-box"><div class="num" id="seconds">00</div><div class="label">SEC</div></div>
+    </div>
+    <div class="swipe-indicator" onclick="goPage3()"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </div>
+</section>
+
+<!-- HALAMAN 3 -->
+<section class="page3" id="page3">
+  <div class="page3-bg">
+    <div class="page3-top">
+      <div class="salam-arab animate-show">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ وَرَكَاتُهُ</div>
+      <div class="invite-text-out animate-show">
+        Atas Rahmat Tuhan Yang Maha Esa, kami bermaksud mengundang Anda di acara kami. 
+        Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+      </div>
+    </div>
+    <div class="page3-bottom">
+      <div class="bismillah-arab animate-show">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <div class="bismillah-text animate-show">
+        Dengan Memohon Rahmat dan Ridho dari Allah SWT, Kami Bermaksud Menyelenggarakan Pernikahan Putra Putri Kami :
+      </div>
+    </div>
+  </div>
+  <div class="swipe-indicator" onclick="goPage4()">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+</section>
+<!-- HALAMAN 4 -->
+<section class="page4" id="page4">
+  <div class="page4-content">
+
+    <div class="bride-groom-container">
+
+      <!-- MEMPELAI PRIA -->
+      <div class="profile-box animate-show">
+        <div class="profile-wrapper">
+
+          <div class="side-label">The Groom</div>
+
+          <div class="profile-photo-special" style="background-image:url('foto-pria.jpg');">
+
+            <div class="info-box">
+              <p class="profile-name">Erza Rahardian</p>
+              <p class="profile-parents">Putra dari Bapak Ahmad & Ibu Siti</p>
+              <p class="profile-ig">
+                <a href="#" target="_blank">✦ @erza_ig</a>
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- MEMPELAI WANITA -->
+      <div class="profile-box animate-show">
+        <div class="profile-wrapper">
+
+          <div class="side-label">The Bride</div>
+
+          <div class="profile-photo-special" style="background-image:url('foto-wanita.jpg');">
+
+            <div class="info-box">
+              <p class="profile-name">Amira</p>
+              <p class="profile-parents">Putri dari Bapak Yusuf & Ibu Lina</p>
+              <p class="profile-ig">
+                <a href="#" target="_blank">✦ @mirra_ig</a>
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+</section>
+
+        </div>
+      </div>
+      <div class="swipe-indicator" onclick="goPage5()">
+  <div class="line"></div>
+  <div class="line"></div>
+  <div class="line"></div>
+</div>
+</section>
+<!-- HALAMAN 5 -->
+<section class="page5" id="page5">
+
+  <div class="page5-wrapper">
+
+    <!-- KOTAK DOA -->
+    <div class="doa-box animate-show">
+      <div class="doa-title">QS. Ar-Rum : 21</div>
+
+      <div class="doa-arab animate-show">
+        وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا
+        لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً
+      </div>
+
+      <div class="doa-arti animate-show">
+        “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan
+        pasangan-pasangan untukmu dari jenismu sendiri,
+        agar kamu cenderung dan merasa tenteram kepadanya,
+        dan Dia menjadikan di antaramu rasa kasih dan sayang.”
+      </div>
+    </div>
+    <div class="page5-save-date" id="page5">
+  Save The Date
+</div>
+
+<div class="save-date-date">
+  20 Juni 2026
+</div>
+
+<div class="save-date-desc">
+  Dua hati akan menjadi satu dalam ikatan suci pernikahan.
+  Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir.
+</div>
+
+  </div>
+
+</section>
+<!-- HALAMAN 6 -->
+<section class="page6" id="page6">
+
+  <div class="page6-wrapper">
+
+    <!-- AKAD -->
+<div class="event-box animate-show">
+  <div class="event-title">Akad Nikah</div>
+
+  <div class="event-detail">
+    <div class="event-label">Hari & Tanggal</div>
+    <div class="event-value">Sabtu, 20 Juni 2026</div>
+  </div>
+
+  <div class="event-divider"></div>
+
+  <div class="event-detail">
+    <div class="event-label">Waktu</div>
+    <div class="event-value">08.00 WIB</div>
+  </div>
+
+  <div class="event-divider"></div>
+
+  <div class="event-detail">
+    <div class="event-label">Tempat</div>
+    <div class="event-value">
+      Masjid Agung Al-Ikhlas<br>
+      Jakarta Selatan
+    </div>
+  </div>
+</div>
+
+    <!-- RESEPSI -->
+<div class="event-box animate-show">
+  <div class="event-title">Resepsi</div>
+
+  <div class="event-detail">
+    <div class="event-label">Hari & Tanggal</div>
+    <div class="event-value">Sabtu, 20 Juni 2026</div>
+  </div>
+
+  <div class="event-divider"></div>
+
+  <div class="event-detail">
+    <div class="event-label">Waktu</div>
+    <div class="event-value">11.00 – 14.00 WIB</div>
+  </div>
+
+  <div class="event-divider"></div>
+
+  <div class="event-detail">
+    <div class="event-label">Tempat</div>
+    <div class="event-value">
+      Gedung Serbaguna Anggrek<br>
+      Jakarta Selatan
+    </div>
+  </div>
+</div>
+
+  </div>
+
+</section>
+<!-- HALAMAN 7 -->
+<section class="page7" id="page7">
+
+  <div class="page7-wrapper">
+
+<!-- WRAPPER KHUSUS BOX -->
+<div class="location-box-wrap">
+  <div class="location-box animate-show">
+    <h3>Gedung Serbaguna Harmoni</h3>
+    <p>
+      Jl. Mawar Indah No. 12<br>
+      Jakarta Selatan
+    </p>
+
+<a href="https://www.google.com/maps" target="_blank" class="maps-button-premium">
+  <span class="map-icon">📍</span>
+  <span class="map-text">Buka Google Maps</span>
+</a>
+  </div>
+</div>
+
+<!-- ⬇️ INI BENAR-BENAR DI LUAR BOX -->
+<div class="lux-divider"></div>
+
+<p class="location-quote animate-show">
+  “Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+  Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.”
+</p>
+<h2 class="gallery-title">Wedding Gallery</h2>
+
+<!-- WEDDING GALLERY --><div class="gallery-horizontal" id="gallery">
+  <div class="gallery-item"><img src="foto1.jpg"></div>
+  <div class="gallery-item"><img src="foto2.jpeg"></div>
+  <div class="gallery-item"><img src="foto3.jpg"></div>
+  <div class="gallery-item"><img src="foto4.jpg"></div>
+</div>
+</div>
+<!-- THUMBNAIL HORIZONTAL --><div class="gallery-thumbs-mini">
+  <img src="foto1.jpg" onclick="syncGallery(0)">
+  <img src="foto2.jpeg" onclick="syncGallery(1)">
+  <img src="foto3.jpg" onclick="syncGallery(2)">
+  <img src="foto4.jpg" onclick="syncGallery(3)">
+</div>
+</div>
+</section>
+<section class="timeline-section" id="timeline">
+  <h2 class="section-title">Susunan Acara</h2>
+
+  <div class="timeline-zigzag">
+
+    <div class="timeline-item left">
+      <div class="content">
+        <span class="time">07.00 WIB</span>
+        <h3>Persiapan & Kedatangan Tamu</h3>
+        <p>Pengantin dan keluarga bersiap-siap</p>
+      </div>
+    </div>
+
+    <div class="timeline-item right">
+      <div class="content">
+        <span class="time">08.00 WIB</span>
+        <h3>Akad Nikah</h3>
+        <p>Pembukaan, Ayat Suci, Khutbah, Ijab Kabul & Doa</p>
+      </div>
+    </div>
+
+    <div class="timeline-item left">
+      <div class="content">
+        <span class="time">10.00 WIB</span>
+        <h3>Resepsi</h3>
+        <p>Sambutan keluarga & ramah tamah</p>
+      </div>
+    </div>
+
+    <div class="timeline-item right">
+      <div class="content">
+        <span class="time">13.00 WIB</span>
+        <h3>Acara Puncak</h3>
+        <p>Foto bersama & makan</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section class="page8" id="page8">
+
+  <div class="page8-wrapper">
+
+    <!-- JUDUL -->
+    <h2 class="page8-title animate-show">Wedding Gift</h2>
+<div class="gift-text">
+  Kehadiran serta doa restu Anda adalah kebahagiaan bagi kami. 
+  Namun apabila berkenan memberikan tanda kasih, kami menyediakan:
+</div>
+    <!-- KARTU GIFT -->
+    <div class="gift-container">
+      <div class="gift-card">
+        <div class="gift-header">Bank Transfer</div>
+        <div class="gift-body">
+          <p class="embossed-text">BNI 1234567890 a.n. Rafi & Aulia</p>
+          <button onclick="copyToClipboard('BNI 1234567890 a.n. Rafi & Aulia')">Copy</button>
+        </div>
+      </div>
+
+      <div class="gift-card">
+        <div class="gift-header">E-Wallet</div>
+        <div class="gift-body">
+          <p class="embossed-text">OVO / GoPay: 0812-3456-7890</p>
+          <button onclick="copyToClipboard('OVO / GoPay: 0812-3456-7890')">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RSVP -->
+    <section class="pageRSVP" id="pageRSVP">
+
+  <div class="rsvp-wrapper">
+
+<h2 class="rsvp-title">Konfirmasi Kehadiran</h2>
+<div class="rsvp-text">
+  Kehadiran serta doa restu Anda adalah kebahagiaan bagi kami. 
+  Mohon konfirmasi kehadiran Anda melalui form berikut:
+</div>
+    <!-- FORM RSVP -->
+<div class="rsvp-form-container">
+  <form id="rsvpPremiumForm">
+
+    <input type="text" placeholder="Nama Anda" required>
+
+    <select required>
+      <option value="">Pilih Kehadiran</option>
+      <option value="Hadir">Hadir</option>
+      <option value="Tidak Hadir">Tidak Hadir</option>
+    </select>
+
+    <textarea placeholder="Pesan / Doa"></textarea>
+
+    <button type="submit">Kirim</button>
+
+  </form>
+</div>
+    <!-- DAFTAR TAMU & DOA -->
+    <div class="guest-list-container">
+      <h3 class="guest-list-title">Daftar Tamu & Doa</h3>
+      <ul id="guestList"></ul>
+    </div>
+
+  </div>
+
+</section>
+<!-- HALAMAN 9 - FOOTER PENUTUP -->
+<section class="page9" id="page9">
+  <div class="page9-footer">
+    <div class="doa-text">“Semoga Allah SWT memberkahi dan meridhoi pernikahan kami.”</div>
+    <img src="logo.png" alt="Logo Brand" />
+    <div class="brand-text">Design By Dhsyt Studio</div>
+    <div class="contact">Reservasi Online: +62 859-2995-1565)</div>
+  </div>
+</section>
+</section>
+<script>
+let index = 0;
+let autoSlideInterval = null;
+let isTouchingGallery = false;
+
+/* ================= START ================= */
+window.addEventListener("load", function () {
+
+  /* ================= 1. NAMA ================= */
+  const params = new URLSearchParams(window.location.search);
+
+  let nama =
+    params.get("namatamu") ||
+    params.get("nama") ||
+    "Tamu Undangan";
+
+  try {
+    nama = decodeURIComponent(nama);
+  } catch (e) {}
+
+  nama = nama.trim().replace(/\b\w/g, c => c.toUpperCase());
+
+  /* ================= 2. RENDER ================= */
+  const container = document.querySelector(".gradient-bottom");
+
+  if (container) {
+    container.innerHTML = `
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div style="color:rgba(255,255,255,0.6);font-size:11px;font-style:italic;">
+          Mohon maaf apabila terdapat kesalahan penulisan nama/gelar
+        </div>
+
+        <div style="color:#fff;font-size:16px;">
+          Kepada Yth. Bapak/Ibu
+        </div>
+
+        <div style="color:#fff;font-size:24px;font-weight:600;">
+          ${nama}
+        </div>
+
+        <button id="openBtn" class="open-btn">
+          Buka Undangan
+        </button>
+      </div>
+    `;
+  }
+
+  /* ================= ELEMENT ================= */
+  const page1 = document.getElementById("page1");
+  const page2 = document.getElementById("page2");
+  const music = document.getElementById("bgMusic");
+  const nav = document.getElementById("floatingNav");
+
+  if (page2) page2.style.display = "none";
+  document.body.classList.add("locked");
+
+  /* ================= COUNTDOWN ================= */
+  function startCountdown() {
+    const daysEl = document.getElementById('days');
+    if (!daysEl) return;
+
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    const weddingDate = new Date('2026-06-20T08:00:00').getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const d = weddingDate - now;
+      if (d < 0) return;
+
+      const pad = n => n < 10 ? '0' + n : n;
+
+      daysEl.innerText = pad(Math.floor(d / 86400000));
+      hoursEl.innerText = pad(Math.floor((d % 86400000) / 3600000));
+      minutesEl.innerText = pad(Math.floor((d % 3600000) / 60000));
+      secondsEl.innerText = pad(Math.floor((d % 60000) / 1000));
+    }, 1000);
+  }
+
+  /* ================= AUTO SCROLL ================= */
+  function startAutoScroll() {
+    let isTouching = false;
+
+    function scrollStep() {
+      if (!isTouching) window.scrollBy(0, 0.8);
+      requestAnimationFrame(scrollStep);
+    }
+
+    requestAnimationFrame(scrollStep);
+
+    window.addEventListener("touchstart", () => isTouching = true, { passive: true });
+    window.addEventListener("touchend", () => isTouching = false, { passive: true });
+  }
+
+  /* ================= ANIMASI ================= */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const els = entry.target.querySelectorAll('.animate-show');
+        els.forEach((el, i) => {
+          setTimeout(() => el.classList.add('active'), i * 200);
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('#page2,#page3,#page4,#page5,#page6,#page7')
+    .forEach(p => observer.observe(p));
+
+  /* ================= OPEN BUTTON ================= */
+  const openBtn = document.getElementById("openBtn");
+
+  if (openBtn) {
+    openBtn.addEventListener("click", function () {
+
+      try {
+
+        if (music) music.play().catch(() => {});
+
+        if (page1) page1.style.display = "none";
+
+        if (page2) {
+          page2.style.display = "block";
+          page2.scrollIntoView({ behavior: "smooth" });
+        }
+
+        document.body.classList.remove("locked");
+
+        startCountdown();
+        startAutoScroll();
+        startAutoSlide();
+
+        /* 🔥 SHOW NAV SETELAH KLIK */
+        if (nav) {
+          nav.classList.add("show");
+        }
+
+      } catch (err) {
+        console.error("ERROR OPEN BUTTON:", err);
+      }
+
+    });
+  }
+
+});
+
+
+/* ================= GALLERY ================= */
+function getGallery() {
+  return {
+    gallery: document.getElementById("gallery"),
+    items: document.querySelectorAll(".gallery-item"),
+    thumbs: document.querySelectorAll(".gallery-thumbs-mini img")
+  };
+}
+
+function scrollToIndex(i) {
+  const { gallery, items, thumbs } = getGallery();
+  if (!gallery || items.length === 0) return;
+
+  const item = items[i];
+  if (!item) return;
+
+  gallery.scrollTo({
+    left: item.offsetLeft,
+    behavior: "smooth"
+  });
+
+  thumbs.forEach(t => t.classList.remove("active"));
+  if (thumbs[i]) thumbs[i].classList.add("active");
+
+  index = i;
+}
+
+function startAutoSlide() {
+  stopAutoSlide();
+
+  const { gallery, items } = getGallery();
+  if (!gallery || items.length === 0) return;
+
+  autoSlideInterval = setInterval(() => {
+
+    if (isTouchingGallery) return;
+
+    const rect = gallery.getBoundingClientRect();
+    const visible = rect.top < window.innerHeight && rect.bottom > 0;
+    if (!visible) return;
+
+    let next = index + 1;
+    if (next >= items.length) next = 0;
+
+    scrollToIndex(next);
+
+  }, 3000);
+
+  gallery.addEventListener("touchstart", () => isTouchingGallery = true, { passive: true });
+  gallery.addEventListener("touchend", () => isTouchingGallery = false, { passive: true });
+}
+
+function stopAutoSlide() {
+  if (autoSlideInterval) {
+    clearInterval(autoSlideInterval);
+    autoSlideInterval = null;
+  }
+}
+</script>
+<div class="floating-nav" id="floatingNav">
+  <a href="#page4"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg></a>
+
+  <a href="#page5"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm12 18H5V9h14v11z"/></svg></a>
+
+  <a href="#gallery"><svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5C3.9 3 3 3.9 3 5v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg></a>
+
+  <a href="#timeline"><svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 1 0 8.94 10h-2.02A7 7 0 1 1 13 5V3zm-1 5v6l5.25 3.15.75-1.23-4.5-2.67V8H12z"/></svg></a>
+
+  <a href="#page8"><svg viewBox="0 0 24 24"><path d="M20 7h-2.18A3 3 0 0 0 12 4a3 3 0 0 0-5.82 3H4v4h16V7zm-8-1a1 1 0 1 1 0-2 1 1 0 0 1 0 2zM4 13v7h7v-7H4zm9 0v7h7v-7h-7z"/></svg></a>
+</div>
+</body>
+</html>
